@@ -1,0 +1,76 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(129, 151, 158);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background-color: rgb(71, 71, 71);
+    color: white;
+    text-align: center;
+    padding: 18px 10px;
+    border-bottom: 3px solid black;
+}
+header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.caixa-login {
+    background-color: rgb(236, 237, 238);
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    border: 2px solid rgb(71, 71, 71);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.caixa-login h2 { margin: 0 0 4px; text-align: center; }
+.caixa-login .sub { margin: 0 0 22px; text-align: center; color: #444; }
+
+label { display: block; margin: 14px 0 6px; font-weight: bold; }
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    font-size: 18px;
+    border: 1px solid #777;
+    border-radius: 5px;
+}
+input:focus { outline: 3px solid rgba(71, 71, 71, 0.45); }
+
+.mostrar { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: normal; cursor: pointer; }
+
+button {
+    width: 100%;
+    height: 50px;
+    margin-top: 22px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background-color: rgb(71, 71, 71);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover:not(:disabled) { background-color: black; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+#erro {
+    min-height: 22px;
+    margin: 14px 0 0;
+    color: #b00020;
+    font-weight: bold;
+    text-align: center;
+}

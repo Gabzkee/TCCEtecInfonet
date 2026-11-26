@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Sistema de Estoque</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body data-publica>
+    <header>
+        <h1>Sistema de Estoque</h1>
+    </header>
+
+    <main>
+        <form class="caixa-login" id="formLogin" autocomplete="on">
+            <h2>Entrar</h2>
+            <p class="sub">Use seu usuário e senha para acessar o estoque.</p>
+
+            <label for="usuario">Nome de usuário</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" maxlength="50" required autofocus>
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+
+            <label class="mostrar"><input type="checkbox" id="mostrarSenha"> Mostrar senha</label>
+
+            <button type="submit" id="botaoEntrar">Entrar</button>
+            <p id="erro" role="alert"></p>
+        </form>
+    </main>
+
+    <script src="dados.js"></script>
+    <script>
+        const formulario = document.getElementById("formLogin");
+        const erro = document.getElementById("erro");
+        const botao = document.getElementById("botaoEntrar");
+
+        document.getElementById("mostrarSenha").addEventListener("change", (e) => {
+            document.getElementById("senha").type = e.target.checked ? "text" : "password";
+        });
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+            erro.textContent = "";
+            botao.disabled = true;
+            botao.textContent = "Entrando...";
+            try {
+                await Estoque.entrar(document.getElementById("usuario").value.trim(), document.getElementById("senha").value);
+                location.replace(Estoque.urlInicio);
+            } catch (e) {
+                // Falha de conexão (back-end desligado) é diferente de senha errada
+                erro.textContent = e instanceof TypeError
+                    ? "Não foi possível falar com o servidor. O back-end está rodando?"
+                    : e.message;
+                botao.disabled = false;
+                botao.textContent = "Entrar";
+                document.getElementById("senha").select();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="geral.css">
-    <title>App</title>
+    <title>Balanço de estoque</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
 </head>
@@ -24,15 +24,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -90,6 +84,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -127,26 +126,20 @@
             
             <section id="balanco">
 
-                 <div id="Passados">
+                 <div id="Passados" data-dados="balancos" data-grupo="anteriores">
                     <h4>anteriores</h4>
 
-                    <h2>oi</h2>
-
                  </div>
 
 
-                 <div id="andamento">
+                 <div id="andamento" data-dados="balancos" data-grupo="em_andamento">
                     <h4>em andamento...</h4>
 
-                    <h2>oi</h2>
-
                  </div>
 
 
-                 <div id="futuro">
+                 <div id="futuro" data-dados="balancos" data-grupo="futuros">
                     <h4>futuros</h4>
-
-                    <h2>oi</h2>
 
                  </div>
 
@@ -174,5 +167,6 @@
 
     </script>
 
+    <script src="../dados.js"></script>
 </body>
 </html>

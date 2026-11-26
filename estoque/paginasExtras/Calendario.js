@@ -11,24 +11,7 @@ const meses = [
 const diasS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
 
-const events = {
-    "2026-10-21": {
-        tipo: "ChegadaL",
-        descricao: "Previsão de chegada do lote 103."
-    },
-    "2026-10-28": {
-        tipo: "balanco",
-        descricao: "Conferência mensal do estoque."
-    },
-    "2026-11-02": {
-        tipo: "Contagem",
-        descricao: "Contagem física do estoque."
-    },
-    "2026-11-20": {
-        tipo: "ChegadaL",
-        descricao: "Previsão de chegada do lote 104."
-    }
-};
+const events = {}; // preenchido com os dados do banco (lotes, balanços e contagens)
 
 function gerarCalendario(numeroMes) {
 
@@ -116,23 +99,18 @@ function gerarCalendario(numeroMes) {
 
     }
 
-    for (let mes = 0; mes < 12; mes++){
-
-    calendario.appendChild(gerarCalendario(mes));
+async function carregarEventos() {
+    try {
+        const lista = await Estoque.pegar("/api/calendario?ano=" + ano);
+        for (const e of lista) {
+            if (events[e.data]) events[e.data].descricao += " " + e.descricao; // dois eventos no mesmo dia
+            else events[e.data] = { tipo: e.tipo, descricao: e.descricao };
+        }
+    } catch (erro) {
+        console.error(erro);
     }
-
-        
-        const janelaPerfil = document.getElementById("janelaPerfil");
-
-            function abrirPerfil() {
-                janelaPerfil.classList.add("aberto");
-            }
-
-            function fecharPerfil() {
-                janelaPerfil.classList.remove("aberto");
-            }
-
-            function sairConta() {
-                window.location.href = "../login.html";
-            }
-
+    for (let mes = 0; mes < 12; mes++) {
+        calendario.appendChild(gerarCalendario(mes));
+    }
+}
+carregarEventos();

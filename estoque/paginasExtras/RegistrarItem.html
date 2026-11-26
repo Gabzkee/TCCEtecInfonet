@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registrar Item</title>
+
+    <link rel="stylesheet" href="produtos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+    <nav>
+        <button onclick="window.location.href='../estoque.html'" id="voltar">
+            Voltar
+        </button>
+
+        <a href="#" title="Alertas">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </a>
+
+        <a href="Calendario.html" title="Calendário">
+            <i class="fa-solid fa-calendar"></i>
+        </a>
+
+        <a  class="notification">
+            <i class="fa-solid fa-bell"></i>
+        </a>
+
+        
+        <img id="perfil" src="../perfil.png" alt="Perfil" onclick="abrirPerfil()">
+
+        <div id="janelaPerfil" class="janela-perfil">
+
+            <span class="fecharPerfil" onclick="fecharPerfil()">X</span>
+
+            <h2>Minha conta</h2>
+
+            <img src="../perfil.png" alt="Perfil">
+
+            <h3>Nome do usuário</h3>
+
+            <label>Nome de usuário</label>
+            <input type="text" value="usuario123" readonly>
+
+            <label>Senha</label>
+            <input type="password" value="12345678" readonly>
+
+            <button onclick="sairConta()">Sair da conta</button>
+
+        </div>
+
+    </nav>
+
+    <div class="conteudo">
+
+        <aside>
+
+            <div class="asidec">
+                <h2>Menu</h2>
+            </div>
+
+            <div class="processosSeparados">
+                <h2>Processos de caixa</h2>
+
+                <button class="lateral"
+                    onclick="window.location.href='SaidaP.html'">
+                    Saída Produtos
+                </button>
+
+            </div>
+
+            <div class="processosSeparados">
+                <h2>Processos de inventário</h2>
+
+                <button class="lateral"
+                    onclick="window.location.href='EntradaP.html'">
+                    Entrada Produtos
+                </button>
+
+                <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
+                    onclick="window.location.href='RelatoriosI.html'">
+                    Relatório de inventário
+                </button>
+
+            </div>
+
+            <div class="processosSeparados">
+
+                <h2>Processos estoque</h2>
+
+                <button class="lateral"
+                    onclick="window.location.href='AnaliseGeral.html'">
+                    Análise geral
+                </button>
+
+                <button class="lateral"
+                    onclick="window.location.href='App.html'">
+                    App
+                </button>
+
+                <button class="lateral"
+                    onclick="window.location.href='Calendario.html'">
+                    Calendário
+                </button>
+
+            </div>
+
+        </aside>
+
+        <main class="corpo">
+            <header class="cabecalho">
+                <div>
+                    <h1>Registrar item</h1>
+                    <p>Cadastre novos produtos, corrija dados ou exclua itens cadastrados por engano</p>
+                </div>
+                <button type="button" id="botaoNovoItem" class="botao-principal"><i class="fa-solid fa-plus"></i> Novo item</button>
+            </header>
+            <section class="area-produtos">
+                <div class="barra-produtos">
+                    <h2>Itens cadastrados</h2>
+                    <span><strong data-campo="total_produtos">0</strong> itens</span>
+                </div>
+                <div class="ferramentas" id="ferramentas" data-placeholder="Pesquisar por nome ou código de barras"></div>
+                <div class="tabela-rolavel">
+                    <table class="tabela-registro">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Setor</th>
+                                <th>Código (EAN)</th>
+                                <th>Contado em</th>
+                                <th>Estoque atual</th>
+                                <th>Estoque mínimo</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody data-dados="registrar"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    
+    <script src="../dados.js"></script>
+</body>
+</html>

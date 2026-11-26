@@ -1,0 +1,234 @@
+/* Janelas pequenas (centralizadas na própria página), menu do perfil e selo do sino.
+   Usa as mesmas cores e bordas do resto do sistema. Carregado pelo dados.js. */
+
+/* ---------- janela no meio da tela ---------- */
+.jn-fundo {
+    position: fixed; inset: 0; z-index: 1000; padding: 15px;
+    display: flex; align-items: center; justify-content: center;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+.jn-caixa {
+    width: 100%; max-height: 92vh; display: flex; flex-direction: column;
+    background-color: rgb(238, 238, 238); color: black;
+    border: 2px solid rgb(71, 71, 71); border-radius: 8px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    font-family: Arial, sans-serif; text-align: left;
+}
+.jn-topo {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px 10px; border-bottom: 2px solid rgb(71, 71, 71);
+}
+.jn-topo h2 { margin: 0; font-size: 22px; }
+.jn-fechar {
+    background: none; border: none; padding: 0 4px; cursor: pointer;
+    color: red; font-weight: bold; font-size: 26px; line-height: 1;
+}
+.jn-corpo { padding: 14px 18px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.jn-secao { margin: 8px 0 0; font-size: 15px; font-weight: bold; text-transform: uppercase; color: rgb(71, 71, 71); }
+.jn-vazio { margin: 0; padding: 10px 0; text-align: center; color: #444; }
+
+.jn-item {
+    background-color: white; border: 2px solid rgb(71, 71, 71); border-radius: 8px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;
+}
+.jn-item strong { font-size: 17px; }
+.jn-item span { font-size: 14px; color: #333; }
+.jn-item .jn-etiqueta {
+    align-self: flex-start; padding: 1px 8px; border-radius: 10px;
+    background-color: rgb(141, 141, 141); color: white; font-size: 12px; font-weight: bold;
+}
+.jn-item.nova { border-left: 8px solid #1e88e5; }
+.jn-item.nova strong::after { content: " • nova"; color: #1e88e5; font-size: 13px; }
+.jn-etiqueta.entrada { background-color: #2e7d32 !important; }
+.jn-etiqueta.saida { background-color: #c62828 !important; }
+.jn-etiqueta.cadastro { background-color: #1565c0 !important; }
+.jn-data { font-size: 13px; color: #555; }
+
+/* formulários */
+.jn-campo { display: flex; flex-direction: column; gap: 5px; }
+.jn-campo label { font-weight: bold; }
+.jn-campo input[type="text"], .jn-campo input[type="password"] {
+    width: 100%; box-sizing: border-box; padding: 9px; font-size: 16px;
+    border: 1px solid gray; border-radius: 4px;
+}
+.jn-mostrar { display: flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+.jn-botoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
+.jn-botao {
+    background-color: rgb(71, 71, 71); color: white; border: none; border-radius: 4px;
+    padding: 10px 18px; font-size: 16px; cursor: pointer;
+}
+.jn-botao:hover:not(:disabled) { background-color: black; }
+.jn-botao:disabled { opacity: 0.6; cursor: wait; }
+.jn-botao.neutro { background-color: rgb(141, 141, 141); }
+.jn-botao.perigo { background-color: red; }
+.jn-msg { margin: 0; min-height: 20px; font-weight: bold; }
+.jn-msg.erro { color: #b00020; }
+.jn-msg.ok { color: #2e7d32; }
+
+/* ---------- selo de "não lidas" no sino ---------- */
+nav a.notification { position: relative; }
+.selo-notificacao {
+    position: absolute; top: 3px; right: 3px; min-width: 24px; height: 24px; padding: 0 5px;
+    box-sizing: border-box; display: flex; align-items: center; justify-content: center;
+    background-color: #e53935; color: white; font: bold 14px Arial, sans-serif;
+    border: 2px solid rgb(71, 71, 71); border-radius: 12px;
+}
+
+/* ---------- foto no topo e menu do perfil (estilo "conta do Google") ---------- */
+#perfil { border-radius: 50%; }
+/* foto de verdade: o ícone padrão tem margem transparente, a foto não */
+#perfil.com-foto { width: 56px; height: 56px; box-sizing: border-box; margin-top: 0; object-fit: cover; border: 2px solid white; }
+.janela-perfil .pf-avatar { display: flex; justify-content: center; }
+.janela-perfil .pf-avatar img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+.janela-perfil .pf-nome { margin: 4px 0 0; }
+.janela-perfil .pf-usuario { margin: 0 0 4px; text-align: center; color: #555; font-size: 14px; }
+.janela-perfil hr { width: 100%; border: none; border-top: 1px solid #aaa; margin: 4px 0; }
+.janela-perfil .pf-item {
+    display: flex; align-items: center; gap: 12px; margin: 0; padding: 10px 8px;
+    background-color: transparent; color: black; font-size: 16px; text-align: left; border-radius: 4px;
+}
+.janela-perfil .pf-item:hover { background-color: rgb(205, 205, 205); }
+.janela-perfil .pf-item i { width: 20px; text-align: center; }
+.janela-perfil .pf-sair { background-color: red; color: white; margin-top: 6px; }
+.janela-perfil .pf-sair:hover { background-color: rgb(190, 0, 0); }
+.janela-perfil .pf-msg { margin: 0; min-height: 18px; font-size: 14px; font-weight: bold; text-align: center; }
+.janela-perfil .pf-msg.erro { color: #b00020; }
+.janela-perfil .pf-msg.ok { color: #2e7d32; }
+
+/* Análise geral: o código do produto (13 dígitos) fica em uma linha só */
+tbody[data-dados="analise"] td:nth-child(4) { white-space: nowrap; }
+
+/* =====================================================================
+   Usabilidade: textos de ajuda, validade em cores, cartões, pesquisa e filtros,
+   tabela do cadastro, avisos e impressão
+   ===================================================================== */
+
+/* ---------- textos de ajuda e legenda ---------- */
+.ajuda {
+    margin: 14px 0; padding: 10px 14px; text-align: left; line-height: 1.4; font-size: 16px; color: #1d1d1d;
+    background-color: rgba(255, 255, 255, 0.78); border: 2px solid rgb(71, 71, 71); border-radius: 8px;
+}
+.legenda { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+
+/* ---------- validade em cores ---------- */
+.chip-validade {
+    display: inline-block; margin: 4px 0 0; padding: 4px 10px; border-radius: 12px;
+    font-size: 13px; font-weight: bold; line-height: 1.3; text-align: center;
+}
+.chip-validade.ok { background-color: #c8e6c9; color: #1b5e20; border: 1px solid #2e7d32; }
+.chip-validade.atencao { background-color: #fff3b0; color: #6a5400; border: 1px solid #c9a400; }
+.chip-validade.perto { background-color: #ffd5b0; color: #8a3a00; border: 1px solid #e65100; }
+.chip-validade.vencido { background-color: #ffc9c9; color: #8e0000; border: 1px solid #c62828; }
+.chip-validade.sem { background-color: #e0e0e0; color: #444; border: 1px solid #888; }
+td .chip-validade { margin: 0; font-size: 15px; white-space: nowrap; }
+
+/* ---------- cartões de produto (Entrada, Saída e Produtos) ---------- */
+#produtosM .produtos { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+main#produtosM .produtos { width: 225px; padding: 14px 12px; }
+#produtosM .produtos h3 { margin: 4px 0 2px; font-size: 20px; line-height: 1.2; }
+#produtosM .produtos p { margin: 0; }
+.produtos .linha-qtd { font-size: 17px; font-weight: bold; }
+.produtos .linha-data { font-size: 15px; color: #222; }
+.produtos .linha-extra { font-size: 13px; color: #444; line-height: 1.3; }
+.produtos .chip-setor {
+    display: inline-block; padding: 2px 10px; border-radius: 10px; background-color: rgb(205, 213, 216);
+    border: 1px solid #777; font-size: 12px; font-weight: bold; color: #222;
+}
+.selo-baixo { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 10px; background-color: #c62828; color: white; font-size: 12px; font-weight: bold; }
+
+/* ---------- barra de pesquisa e filtros ---------- */
+.ferramentas { position: relative; width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 16px 0; }
+.ferramentas .busca {
+    flex: 1; min-width: 230px; height: 48px; box-sizing: border-box; padding: 0 14px; font-size: 17px;
+    border: 2px solid black; border-radius: 8px; background-color: white;
+}
+.ferramentas .botao-filtro {
+    padding: 12px 20px; color: white; background-color: rgb(141, 141, 141); font-size: 18px;
+    border: 2px solid black; border-radius: 8px; cursor: pointer;
+}
+.ferramentas .botao-filtro:hover { background-color: rgb(56, 56, 56); }
+.ferramentas .botao-filtro i { margin-right: 8px; }
+.painel-filtro {
+    position: absolute; top: 100%; right: 0; z-index: 15; margin-top: 8px; padding: 14px 18px;
+    display: flex; flex-direction: column; gap: 12px; background-color: rgb(141, 141, 141);
+    border: 2px solid black; border-radius: 12px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.painel-filtro[hidden] { display: none; }
+.painel-filtro label { display: flex; align-items: center; gap: 10px; color: white; font-size: 18px; cursor: pointer; }
+.painel-filtro input[type="checkbox"] { width: 24px; height: 24px; margin: 0; cursor: pointer; }
+
+/* ---------- botões de ação ---------- */
+.botao-principal, .botao-imprimir {
+    padding: 12px 22px; font-size: 18px; font-weight: bold; color: white; background-color: rgb(71, 71, 71);
+    border: 2px solid black; border-radius: 8px; cursor: pointer;
+}
+.botao-principal:hover, .botao-imprimir:hover { background-color: black; }
+.botao-principal i, .botao-imprimir i { margin-right: 8px; }
+
+/* ---------- tabela do "Registrar item" ---------- */
+.tabela-rolavel { width: 100%; overflow-x: auto; border: 2px solid black; border-radius: 8px; background-color: white; }
+.tabela-registro { width: 100%; border-collapse: collapse; font-size: 16px; }
+.tabela-registro th { padding: 12px 10px; background-color: rgb(71, 71, 71); color: white; text-align: left; font-size: 15px; }
+.tabela-registro td { padding: 10px; border-top: 1px solid #aaa; text-align: left; vertical-align: middle; }
+.tabela-registro tbody tr:nth-child(even) { background-color: #f1f1f1; }
+.tabela-registro tbody tr:hover { background-color: #e3eef2; }
+.tabela-registro td.nome strong { display: block; }
+.tabela-registro td.nome small { display: block; color: #555; }
+.tabela-registro .acoes { white-space: nowrap; }
+.acao {
+    margin-right: 6px; padding: 7px 12px; font-size: 14px; cursor: pointer; color: white;
+    background-color: rgb(71, 71, 71); border: none; border-radius: 4px;
+}
+.acao:hover { background-color: black; }
+.acao.excluir { background-color: #c62828; }
+.acao.excluir:hover { background-color: #8e0000; }
+.acao i { margin-right: 5px; }
+
+/* tabelas da Análise geral e Fornecedores: listras e destaque ao passar o mouse */
+tbody[data-dados="analise"] tr:nth-child(even), tbody[data-dados="fornecedores"] tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.25); }
+tbody[data-dados="analise"] tr:hover, tbody[data-dados="fornecedores"] tr:hover { background-color: rgba(255, 255, 255, 0.5); }
+
+/* ---------- formulários nas janelas ---------- */
+.jn-campo input[type="date"], .jn-campo select {
+    width: 100%; box-sizing: border-box; padding: 9px; font-size: 16px; border: 1px solid gray; border-radius: 4px; background-color: white;
+}
+.jn-ajuda { margin: 0; font-size: 13px; color: #555; }
+.jn-grupo { margin: 0; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 10px; border: 2px solid rgb(71, 71, 71); border-radius: 8px; }
+.jn-grupo legend { padding: 0 6px; font-weight: bold; }
+.jn-linha { display: flex; gap: 10px; }
+.jn-linha > .jn-campo { flex: 1; min-width: 0; }
+.jn-opcoes { display: flex; flex-direction: column; gap: 6px; }
+.jn-opcao { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.jn-obrigatorio { color: #b00020; }
+.jn-msg { white-space: pre-line; }
+
+/* ---------- aviso rápido ("Item registrado com sucesso") ---------- */
+.toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 2000; max-width: 90vw;
+    padding: 12px 22px; border-radius: 8px; color: white; font: bold 16px Arial, sans-serif;
+    background-color: #2e7d32; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4); transition: opacity 0.4s;
+}
+.toast.erro { background-color: #c62828; }
+.toast.sumindo { opacity: 0; }
+
+/* ---------- menu lateral: página atual em destaque ---------- */
+aside .lateral.atual { background-color: rgb(71, 71, 71); color: white; font-weight: bold; }
+
+/* ---------- página inicial: descrição curta nos botões ---------- */
+.card .card-ajuda { margin: 6px 6px 0; font-size: 13px; font-weight: normal; color: #444; line-height: 1.3; }
+
+/* ---------- impressão do relatório de inventário ---------- */
+#areaImpressao { display: none; }
+@media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    body > *:not(#areaImpressao) { display: none !important; }
+    body { background: white !important; }
+    #areaImpressao { display: block; color: black; font-family: Arial, sans-serif; }
+    #areaImpressao h1 { margin: 0 0 4px; font-size: 22px; }
+    #areaImpressao p { margin: 2px 0; font-size: 12px; }
+    #areaImpressao table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 11px; }
+    #areaImpressao th, #areaImpressao td { padding: 5px 6px; border: 1px solid black; text-align: center; }
+    #areaImpressao th { background-color: #d9d9d9; }
+    #areaImpressao thead { display: table-header-group; }
+    #areaImpressao tr { page-break-inside: avoid; }
+}

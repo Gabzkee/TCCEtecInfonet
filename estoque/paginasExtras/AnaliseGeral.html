@@ -27,15 +27,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html" title="Configurações">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -87,6 +81,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -119,31 +118,25 @@
 
                 <h1>Análise geral dos dados de gestão de estoque</h1>
             </header>
+            <p class="ajuda">Todas as <strong>entradas</strong> (com o preço de custo) e <strong>saídas</strong> (com o preço de venda), com lote e validade. Pesquise ou use os filtros para encontrar um item.</p>
+            <div class="ferramentas" id="ferramentas" data-placeholder="Pesquisar por produto, código, lote, fornecedor ou setor"></div>
 
             <section class="tabela-container">
                 <table>
                     <thead>
                         <tr>
                             <th>Produtos</th>
-                            <th>Valor</th>
+                            <th>Preço de custo</th>
+                            <th>Preço de venda</th>
                             <th>Código</th>
                             <th>Lote</th>
+                            <th>Validade</th>
                             <th>Fornecedor</th>
                             <th>Transação</th>
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>oi</td>
-                            <td>oi</td>
-                            <td>oi</td>
-                            <td>oi</td>
-                            <td>oi</td>
-                            <td>oi</td>
-                            
-                        </tr>
-                    </tbody>
+                    <tbody data-dados="analise"></tbody>
                 </table>
             </section>
         </main>
@@ -169,5 +162,6 @@
     </script>
 
 
+    <script src="../dados.js"></script>
 </body>
 </html>

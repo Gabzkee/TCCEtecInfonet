@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análise Geral</title>
+    <title>Fornecedores</title>
 
     <link rel="stylesheet" href="geral.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -27,15 +27,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html" title="Configurações">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -86,6 +80,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -110,7 +109,7 @@
                 </button>
 
                 <button class="lateral"
-                    onclick="window.location.href='estoque.html'">
+                    onclick="window.location.href='../estoque.html'">
                     Estoque
                 </button>
             </div>
@@ -122,6 +121,7 @@
 
                 <h1>Fornecedores</h1>
             </header>
+            <p class="ajuda">Quem fornece cada produto e por qual valor (por unidade ou por kg).</p>
 
             <section class="tabela-container">
                 <table>
@@ -135,16 +135,7 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-                        <tr>
-                            <td>oi</td>
-                            <td>oi</td>
-                            <td>oi</td>
-                            <td>oi</td>
-                    
-                            
-                        </tr>
-                    </tbody>
+                    <tbody data-dados="fornecedores"></tbody>
                 </table>
             </section>
         </main>
@@ -169,5 +160,6 @@
 
     </script>
 
+    <script src="../dados.js"></script>
 </body>
 </html>

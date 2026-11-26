@@ -24,13 +24,7 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <input type="text" placeholder="Pesquisar produto..." class="pesquisar">
-
-        <a href="configuracoes.html" title="Configurações">
-            <i class="fa-solid fa-gear"></i>
-        </a>
-
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -86,6 +80,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -126,7 +125,7 @@
 
                 <div class="total">
                     <span>Produtos cadastrados</span>
-                    <strong>4</strong>
+                    <strong data-campo="total_produtos">0</strong>
                 </div>
 
             </header>
@@ -146,68 +145,39 @@
                 <div class="filtroM">
 
                     <label>
-                        <input type="checkbox" name="categoria" data-categoria="todos" onchange="check()"> Todos
+                        <input type="checkbox" name="categoria" data-categoria="todos"> Todos
                     </label>
 
                     <label>
-                        <input type="checkbox" name="categoria" data-categoria="acougue" onchange="check()"> Açougue
+                        <input type="checkbox" name="categoria" data-categoria="acougue"> Açougue
                     </label>
 
                     <label>
-                        <input type="checkbox" name="categoria" data-categoria="mercearia" onchange="check()"> Mercearia
+                        <input type="checkbox" name="categoria" data-categoria="mercearia"> Mercearia
                     </label>
 
                     <label>
-                        <input type="checkbox" name="categoria" data-categoria="frios" onchange="check()"> Frios
+                        <input type="checkbox" name="categoria" data-categoria="frios"> Frios
                     </label>
 
                     <label>
-                        <input type="checkbox" name="categoria"  data-categoria="padaria" onchange="check()"> Padaria
+                        <input type="checkbox" name="categoria"  data-categoria="padaria"> Padaria
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="categoria"  data-categoria="bebidas"> Bebidas
                     </label>
 
                 </div>
 
-                <div id="produtosM">
-
-                    <article class="produtos" data-categoria="padaria">
-
-                        <span class="categoria">Padaria</span>
-                        <h3>12 pães</h3>
-                        <p>Produto de padaria</p>
-
-                    </article>
-
-                    <article class="produtos" data-categoria="acougue">
-
-                        <span class="categoria">Açougue</span>
-                        <h3>2 kg Maminha</h3>
-                        <p>Produto de açougue</p>
-
-                    </article>
-
-                    <article class="produtos" data-categoria="frios">
-
-                        <span class="categoria">Frios</span>
-                        <h3>1 bloco de queijo</h3>
-                        <p>Produto refrigerado</p>
-
-                    </article>
-
-                    <article class="produtos" data-categoria="mercearia">
-
-                        <span class="categoria">Mercearia</span>
-                        <h3>3 Kit Kat</h3>
-                        <p>Produto de mercearia</p>
-
-                    </article>
-
-                </div>
-
+                <p class="legenda"><span class="chip-validade ok">Dentro do prazo</span> <span class="chip-validade atencao">Vence em até 30 dias</span> <span class="chip-validade perto">Vence em até 7 dias</span> <span class="chip-validade vencido">Vencido</span></p>
+                <div id="produtosM" data-dados="produtos" data-modelo="detalhado"></div>
             </section>
         </main>
     </div>
 
     <script src="saida.js"></script>
     
+    <script src="../dados.js"></script>
 </body>
 </html>

@@ -22,15 +22,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -88,6 +82,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -118,30 +117,28 @@
     
 
         <div class="corpo">
+            <p class="ajuda">Produtos que já <strong>entraram</strong> no estoque, com a data da entrada e a <strong>validade</strong> do lote que chegou. Use o botão “Filtros” para ver só um setor.</p>
+            <p class="legenda"><span class="chip-validade ok">Dentro do prazo</span> <span class="chip-validade atencao">Vence em até 30 dias</span> <span class="chip-validade perto">Vence em até 7 dias</span> <span class="chip-validade vencido">Vencido</span></p>
             <button id="abrirFiltro" class="abrir-filtro">
                 ☰ Filtros
             </button>
             
             <div class="filtroM">
                 
-            <label> <input type="checkbox" name="categoria" data-categoria="todos" onchange="check()"> Todos </label>
-            <label> <input type="checkbox" name="categoria" data-categoria="acougue" onchange="check()"> Açougue </label>
-            <label> <input type="checkbox" name="categoria" data-categoria="mercearia" onchange="check()"> Mercearia </label>
-            <label> <input type="checkbox" name="categoria" data-categoria="frios" onchange="check()"> Frios </label>
-            <label> <input type="checkbox" name="categoria" data-categoria="padaria" onchange="check()"> Padaria </label>
+            <label> <input type="checkbox" name="categoria" data-categoria="todos"> Todos </label>
+            <label> <input type="checkbox" name="categoria" data-categoria="acougue"> Açougue </label>
+            <label> <input type="checkbox" name="categoria" data-categoria="mercearia"> Mercearia </label>
+            <label> <input type="checkbox" name="categoria" data-categoria="frios"> Frios </label>
+            <label> <input type="checkbox" name="categoria" data-categoria="padaria"> Padaria </label>
+            <label> <input type="checkbox" name="categoria" data-categoria="bebidas"> Bebidas </label>
         
             </div>
 
-            <main id="produtosM">
-
-                <div class="produtos" data-categoria="padaria"> <h3> 12 pães</h3> <h5>padaria</h5> </div>
-                <div class="produtos" data-categoria="acougue"> <h3> 2kg Maminha</h3> <h5>Açougue</h5> </div>
-                <div class="produtos" data-categoria="frios"> <h3> 1 Bloco de queijo</h3> <h5>frios</h5> </div>
-                <div class="produtos" data-categoria="mercearia"> <h3> 3 kit kat</h3> <h5>mercearia</h5> </div>
-            </main>
+            <main id="produtosM" data-dados="produtos" data-movimento="entrada"></main>
         </div>
     </div>
 
     <script src="saida.js"></script>
+    <script src="../dados.js"></script>
 </body>
 </html>

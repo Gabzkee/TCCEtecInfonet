@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="Historico.css">
+    <link rel="stylesheet" href="historico.css">
     <title>Histórico de Movimentações</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
@@ -23,15 +23,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-       <a  class="notification" onclick="alert('sem notificações')">
+       <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -89,6 +83,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -126,42 +125,9 @@
             <header>
                 <h1>Histórico de Movimentações</h1>
             </header>
+            <p class="ajuda">Tudo que <strong>entrou</strong> e <strong>saiu</strong> do estoque, do mais recente para o mais antigo.</p>
 
-            <section id="Mov">
-
-                <div class="movimentacao">
-
-                    <h2>Kit Kat</h2>
-                    <p class="entrada">Entrada</p>
-                    <p class="qt">Quantidade: 20 unidades</p>
-
-                </div>
-
-                <div class="movimentacao">
-
-                    <h2>Maminha</h2>
-                    <p class="saida">Saída</p>
-                    <p class="qt">Quantidade: 2 kg</p>
-
-                </div>
-
-                <div class="movimentacao">
-
-                    <h2>Pães</h2>
-                    <p class="entrada">Entrada</p>
-                    <p class="qt">Quantidade: 50 unidades</p>
-
-                </div>
-
-                <div class="movimentacao">
-
-                    <h2>Queijo</h2>
-                    <p class="saida">Saída</p>
-                    <p class="qt">Quantidade: 1 bloco</p>
-
-                </div>
-
-            </section>
+            <section id="Mov" data-dados="historico"></section>
         </main>
 
     </div>
@@ -184,5 +150,6 @@
 
     </script>
 
+    <script src="../dados.js"></script>
 </body>
 </html>

@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="Desempenho.css">
-    <title>Relatórios Gerais</title>
+    <title>Desempenho do aplicativo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
-<body>
+<body data-origem="app">
 
     <nav>
         
@@ -24,15 +24,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -86,6 +80,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -122,13 +121,13 @@
                 <div class="cartao">
                     <i class="fa-solid fa-boxes-stacked"></i>
                     <h2>Produtos cadastrados</h2>
-                    <p>4</p>
+                    <p data-campo="produtos_cadastrados">…</p>
                 </div>
 
                 <div class="cartao">
                     <i class="fa-solid fa-arrow-down"></i>
                     <h2>Entradas</h2>
-                    <p>50 unidades</p>
+                    <p data-campo="entradas">…</p>
                 </div>
 
 
@@ -140,33 +139,13 @@
 
                 <div class="linha">
                     <span>Entradas registradas</span>
-                    <strong class="entrada">50 unidades</strong>
+                    <strong class="entrada" data-campo="entradas">…</strong>
                 </div>
 
             </section>
 
-            <section class="relatorio">
+            <section class="relatorio" data-dados="resumo-produtos" data-sem-status>
                 <h2>Produtos cadastrados</h2>
-
-                <div class="produto">
-                    <span>Kit Kat</span>
-                    <span>Mercearia</span>
-                </div>
-
-                <div class="produto">
-                    <span>Maminha</span>
-                    <span>Açougue</span>
-                </div>
-
-                <div class="produto">
-                    <span>Pães</span>
-                    <span>Padaria</span>
-                </div>
-
-                <div class="produto">
-                    <span>Queijo</span>
-                    <span>Frios</span>
-                </div>
             </section>
 
         </main>
@@ -191,5 +170,6 @@
 
     </script>
 
+    <script src="../dados.js"></script>
 </body>
 </html>

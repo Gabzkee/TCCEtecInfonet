@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="app.css">
-    <title>App</title>
+    <title>Aplicativo</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
 </head>
@@ -26,11 +26,8 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <a href="configuracoes.html">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -88,6 +85,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -132,7 +134,8 @@
 
                 <div class="qrcode">
 
-                    <img src="../qrcode.png" alt="QR Code para baixar o aplicativo">
+                    <img src="qrCode.png" alt="QR Code para baixar o aplicativo"
+                        onerror="this.style.display='none'; this.nextElementSibling.textContent='QR Code do aplicativo ainda não disponível.'">
                     <p>Escaneie o QR Code para baixar o aplicativo</p>
 
                 </div>
@@ -162,5 +165,6 @@
     </script>
 
 
+    <script src="../dados.js"></script>
 </body>
 </html>

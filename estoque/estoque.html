@@ -15,14 +15,10 @@
         
         
         <a><i class="fa-solid fa-triangle-exclamation"></i></a>
-        <a href="Calendario.html"><i class="fa-solid fa-calendar"></i></a>
+        <a href="paginasExtras/Calendario.html"><i class="fa-solid fa-calendar"></i></a>
 
-        <div>
-        <input type="text" placeholder="pesquisar" class="pesquisar" >
-        </div>
-        <a href="configuracoes.html"><i class="fa-solid fa-gear"></i></a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -59,23 +55,24 @@
     <aside>
 
         <div class="asidec">
-            <h2>menu</h2>
+            <h2>Menu</h2>
         </div>
         
         <div class="processosSeparados">
-            <h2>processos de caixa</h2>
+            <h2>Processos de caixa</h2>
          
-            <button class="lateral" onclick="window.location.href='./paginasExtras/SaidaP.html'"> Saida Produtos</button>
+            <button class="lateral" onclick="window.location.href='./paginasExtras/SaidaP.html'"> Saída Produtos</button>
         </div>
 
         <div class="processosSeparados">
-            <h2>processos de inventario</h2>
+            <h2>Processos de inventário</h2>
             <button class="lateral" onclick="window.location.href='./paginasExtras/EntradaP.html'"> Entrada Produtos</button>
+            <button class="lateral" onclick="window.location.href='./paginasExtras/RegistrarItem.html'"> Registrar Item</button>
             <button class="lateral" onclick="window.location.href='./paginasExtras/RelatoriosI.html'"> Relatório de inventário</button>
         </div>
         <div class="processosSeparados">
-            <h2>processos estoque</h2>
-            <button class="lateral" onclick="window.location.href='paginasExtras/AnaliseGeral.html'"> Analise geral</button>
+            <h2>Processos estoque</h2>
+            <button class="lateral" onclick="window.location.href='paginasExtras/AnaliseGeral.html'"> Análise geral</button>
             <button class="lateral" onclick="window.location.href='./paginasExtras/App.html'"> App </button>
             <button class="lateral" onclick="window.location.href='./paginasExtras/Calendario.html'"> Calendário </button>
         </div>
@@ -92,32 +89,44 @@
     <button class="card" onclick="window.location.href='paginasExtras/BalacoE.html'">
         <i class="fa-solid fa-boxes-stacked"></i>
         <h4>Balanço de estoque</h4>
+        <p class="card-ajuda">Conferências e contagens do estoque</p>
     </button>
 
     <button class="card" onclick="window.location.href='./paginasExtras/Historico.html'">
         <i class="fa-solid fa-clock-rotate-left"></i>
         <h4>Histórico de movimentações</h4>
+        <p class="card-ajuda">Tudo que entrou e saiu, com a data</p>
     </button>
 
     <button class="card" onclick="window.location.href='./paginasExtras/Produtos.html'">
         <i class="fa-solid fa-box-open"></i>
         <h4>Produtos</h4>
+        <p class="card-ajuda">Lista de produtos e quanto há de cada</p>
+    </button>
+
+    <button class="card" onclick="window.location.href='./paginasExtras/RegistrarItem.html'">
+        <i class="fa-solid fa-square-plus"></i>
+        <h4>Registrar item</h4>
+        <p class="card-ajuda">Cadastrar, editar ou excluir produtos</p>
     </button>
 
     <button class="card" onclick="window.location.href='./paginasExtras/Fornecedores.html'">
         <i class="fa-solid fa-truck"></i>
         <h4>Fornecedores</h4>
+        <p class="card-ajuda">Quem fornece e por qual valor</p>
     </button>
 
     <button class="card" onclick="window.location.href='./paginasExtras/RelatoriosGerais.html'">
         <i class="fa-solid fa-clipboard-list"></i>
-        <h4>Relatório Gerais</h4>
+        <h4>Relatórios gerais</h4>
+        <p class="card-ajuda">Resumo geral do estoque</p>
     </button>
 
 
     <button class="card" onclick="window.location.href='./paginasExtras/Desempenho.html'">
         <i class="fa-solid fa-chart-line"></i>
         <h4>Desempenho App</h4>
+        <p class="card-ajuda">O que foi cadastrado pelo celular</p>
     </button>
 
     </main>
@@ -129,5 +138,6 @@
     
 
     
+    <script src="dados.js"></script>
 </body>
 </html>

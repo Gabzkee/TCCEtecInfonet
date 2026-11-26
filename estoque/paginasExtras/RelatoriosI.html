@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="RelatoriosI.css">
-    <title>App</title>
+    <title>Relatório de inventário</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     
 </head>
@@ -24,15 +24,9 @@
             <i class="fa-solid fa-calendar"></i>
         </a>
 
-        <div>
-            <input type="text" placeholder="Pesquisar" class="pesquisar">
-        </div>
 
-        <a href="configuracoes.html">
-            <i class="fa-solid fa-gear"></i>
-        </a>
 
-        <a  class="notification" onclick="alert('sem notificações')">
+        <a  class="notification">
             <i class="fa-solid fa-bell"></i>
         </a>
 
@@ -90,6 +84,11 @@
                 </button>
 
                 <button class="lateral"
+                    onclick="window.location.href='RegistrarItem.html'">
+                    Registrar Item
+                </button>
+
+                <button class="lateral"
                     onclick="window.location.href='RelatoriosI.html'">
                     Relatório de inventário
                 </button>
@@ -121,18 +120,16 @@
 
             <header>
                 
-                <h1> Relatorios de inventário</h1>
+                <h1>Relatório de inventário</h1>
 
             </header>
+            <p class="ajuda">Resumo de cada produto: quanto tem em estoque, quanto entrou e quanto saiu. Use <strong>Imprimir</strong> para gerar uma lista com as movimentações dos últimos dias.</p>
             
             <section id="Mov">
+                <button type="button" id="botaoImprimir" class="botao-imprimir"><i class="fa-solid fa-print"></i> Imprimir relatório</button>
 
-                 <div id="produtos">
-                    <h2> Movimentações Inventario </h2>
-
-                    <h3>Kit Kat</h3> 
-                    <h4>Mercearia</h4>
-
+                 <div id="produtos" data-dados="inventario">
+                    <h2>Situação de cada produto</h2>
                  </div>
 
                 </section>
@@ -160,5 +157,6 @@
     </script>
 
 
+    <script src="../dados.js"></script>
 </body>
 </html>
